@@ -1,0 +1,32 @@
+package main
+
+import (
+	"log"
+
+	"print-wachtrij/database"
+	"print-wachtrij/handlers"
+
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	// Initialize database
+	database.Connect()
+
+	// Create Gin router
+	r := gin.Default()
+
+	// Routes
+	r.GET("/hello", handlers.HelloWorld)
+
+	// Health check
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok"})
+	})
+
+	// Start server
+	log.Println("Server starting on :8080")
+	if err := r.Run(":8080"); err != nil {
+		log.Fatal("Failed to start server:", err)
+	}
+}
